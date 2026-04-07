@@ -143,11 +143,10 @@ export function VirtualSubtractorLab({ practical }: { practical: Practical }) {
 
       <div className="panel">
         <h2 className="h1" style={{ fontSize: 26, margin: 0 }}>
-          Virtual Full Subtractor (easy kit)
+          Practical #{practical.srNo} — Full Subtractor
         </h2>
         <p className="p" style={{ marginTop: 8 }}>
-          Use the virtual trainer board on the left. The guide highlights exactly what to connect next.
-          Tap any purple 3D tag below to view the component in 3D.
+          Use the virtual trainer board on the left. Set inputs A, B, and Borrow-in (C). The guide highlights exactly what to connect next. Verify DIFF and BORROW outputs for all 8 input combinations.
         </p>
 
         <div style={{ marginTop: 12, display: 'grid', gap: 10 }}>

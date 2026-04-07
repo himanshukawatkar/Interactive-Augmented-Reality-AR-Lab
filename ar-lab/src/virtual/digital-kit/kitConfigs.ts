@@ -1,7 +1,7 @@
 import type { PracticalId } from '../../data/practicals'
 import type { DigitalKitConfig } from './DigitalKitLab'
 import type { BoardNode } from '../shared/KitBoard'
-import { and, fullAdder, fullSubtractor, halfAdder, halfSubtractor, jkOnRisingEdge, not, or, srNandLatch, xor, type Bit } from '../shared/digitalLogic'
+import { and, fullSubtractor, halfSubtractor, jkOnRisingEdge, not, srNandLatch, xor, type Bit } from '../shared/digitalLogic'
 
 type Id = string
 
@@ -176,13 +176,13 @@ export const DIGITAL_CONFIGS: Record<PracticalId, DigitalKitConfig<Id>> = {
     },
   },
 
-  '7-half-adder-half-subtractor': {
-    title: 'Half Adder + Half Subtractor',
+  '7-half-subtractor': {
+    title: 'Half Subtractor',
     nodes: baseNodes('P7_'),
-    hotspots: [{ id: 'gates', label: 'Logic gates', description: 'Half adder/subtractor built using XOR and AND/NOT.', model: 'xor' }],
+    hotspots: [{ id: 'gates', label: 'Logic gates', description: 'Half subtractor built using XOR and AND/NOT gates.', model: 'xor' }],
     steps: basicSteps('P7_METER', 'P7_GND', 'P7_O1'),
     sources: [{ id: 'P7_S1_SRC', label: 'A' }, { id: 'P7_S2_SRC', label: 'B' }],
-    outputs: [{ id: 'P7_O1', label: 'SUM/DIFF' }, { id: 'P7_O2', label: 'CARRY/BORROW' }],
+    outputs: [{ id: 'P7_O1', label: 'DIFF' }, { id: 'P7_O2', label: 'BORROW' }],
     gnd: 'P7_GND',
     meter: 'P7_METER',
     power: 'P7_POWER',
@@ -190,21 +190,19 @@ export const DIGITAL_CONFIGS: Record<PracticalId, DigitalKitConfig<Id>> = {
       const on = powerOn && sourcesPatched
       const A = (srcBits['P7_S1_SRC'] ?? 0) as Bit
       const B = (srcBits['P7_S2_SRC'] ?? 0) as Bit
-      const ha = halfAdder(A, B)
       const hs = halfSubtractor(A, B)
-      // show both in two outputs: O1 as SUM/DIFF (same), O2 shows CARRY (adder) OR BORROW (subtractor) as OR
-      return { P7_O1: (on ? ha.sum : 0) as Bit, P7_O2: (on ? or(ha.carry, hs.borrow) : 0) as Bit }
+      return { P7_O1: (on ? hs.diff : 0) as Bit, P7_O2: (on ? hs.borrow : 0) as Bit }
     },
   },
 
-  '8-full-adder-full-subtractor': {
-    title: 'Full Adder + Full Subtractor',
+  '8-full-subtractor': {
+    title: 'Full Subtractor',
     // for #8 we keep the dedicated detailed subtractor lab; this config is unused
     nodes: baseNodes('P8_'),
-    hotspots: [{ id: 'gates', label: 'Logic', description: 'Implemented in dedicated lab.', model: 'ic' }],
+    hotspots: [{ id: 'gates', label: 'Logic', description: 'Implemented in dedicated full subtractor lab.', model: 'ic' }],
     steps: basicSteps('P8_METER', 'P8_GND', 'P8_O1'),
-    sources: [{ id: 'P8_S1_SRC', label: 'A' }, { id: 'P8_S2_SRC', label: 'B' }, { id: 'P8_S3_SRC', label: 'Cin/Bin' }],
-    outputs: [{ id: 'P8_O1', label: 'SUM/DIFF' }, { id: 'P8_O2', label: 'CARRY/BORROW' }],
+    sources: [{ id: 'P8_S1_SRC', label: 'A' }, { id: 'P8_S2_SRC', label: 'B' }, { id: 'P8_S3_SRC', label: 'Bin' }],
+    outputs: [{ id: 'P8_O1', label: 'DIFF' }, { id: 'P8_O2', label: 'BORROW' }],
     gnd: 'P8_GND',
     meter: 'P8_METER',
     power: 'P8_POWER',
@@ -213,9 +211,8 @@ export const DIGITAL_CONFIGS: Record<PracticalId, DigitalKitConfig<Id>> = {
       const A = (srcBits['P8_S1_SRC'] ?? 0) as Bit
       const B = (srcBits['P8_S2_SRC'] ?? 0) as Bit
       const C = (srcBits['P8_S3_SRC'] ?? 0) as Bit
-      const fa = fullAdder(A, B, C)
       const fs = fullSubtractor(A, B, C)
-      return { P8_O1: (on ? fa.sum : 0) as Bit, P8_O2: (on ? or(fa.carry, fs.borrow) : 0) as Bit }
+      return { P8_O1: (on ? fs.diff : 0) as Bit, P8_O2: (on ? fs.borrow : 0) as Bit }
     },
   },
 

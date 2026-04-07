@@ -8,20 +8,18 @@ export function AppShell() {
   return (
     <>
       <header className="topbar">
-        <div className="container topbar-inner">
-          <div className="brand">
-            <span>AR Electronics Lab</span>
-            <span className="badge">Web • Virtual • AR</span>
-          </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            {canGoBack ? (
+        <div className="topbar-inner">
+          <a href="/" className="brand" style={{ textDecoration: 'none' }}>
+            <div className="brand-icon">⚡</div>
+            <span className="brand-name">AR <b>Lab</b></span>
+            <span className="badge">Virtual • AR</span>
+          </a>
+          <div className="topbar-actions">
+            {canGoBack && (
               <button className="btn" onClick={() => nav(-1)}>
-                Back
+                ← Back
               </button>
-            ) : null}
-            <a className="btn" href="/" aria-label="Home">
-              Home
-            </a>
+            )}
           </div>
         </div>
       </header>
@@ -33,4 +31,3 @@ export function AppShell() {
     </>
   )
 }
-

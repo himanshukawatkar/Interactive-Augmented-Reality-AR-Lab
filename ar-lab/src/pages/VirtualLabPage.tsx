@@ -45,10 +45,10 @@ export function VirtualLabPage() {
     case '6-ttl-logic-gates':
       return <VirtualLogicGatesLab practical={practical} />
 
-    case '7-half-adder-half-subtractor':
+    case '7-half-subtractor':
       return <VirtualHalfAdderLab practical={practical} />
 
-    case '8-full-adder-full-subtractor':
+    case '8-full-subtractor':
       return <VirtualSubtractorLab practical={practical} />
 
     case '9-sr-flipflop':

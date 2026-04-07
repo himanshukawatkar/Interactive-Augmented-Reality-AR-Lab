@@ -5,8 +5,8 @@ export type PracticalId =
   | '4-transistor-switch'
   | '5-ic555-astable'
   | '6-ttl-logic-gates'
-  | '7-half-adder-half-subtractor'
-  | '8-full-adder-full-subtractor'
+  | '7-half-subtractor'
+  | '8-full-subtractor'
   | '9-sr-flipflop'
   | '10-jk-flipflop'
 
@@ -72,17 +72,18 @@ export const PRACTICALS: Practical[] = [
     status: 'ready',
   },
   {
-    id: '7-half-adder-half-subtractor',
+    id: '7-half-subtractor',
     srNo: 7,
-    title: 'Half Adder and Half Subtractor',
-    short: 'Verify truth table and outputs on kit.',
+    title: 'Half Subtractor',
+    short: 'Verify DIFF and BORROW outputs for all input combinations.',
+    kitImage: '/kits/half-full-subtractor.jpeg',
     status: 'ready',
   },
   {
-    id: '8-full-adder-full-subtractor',
+    id: '8-full-subtractor',
     srNo: 8,
-    title: 'Full Adder and Full Subtractor',
-    short: 'Verify operation; connect inputs and read outputs.',
+    title: 'Full Subtractor',
+    short: 'Verify DIFF and BORROW with borrow-in; connect inputs and read outputs.',
     kitImage: '/kits/half-full-subtractor.jpeg',
     arTarget: '/targets/half-full-subtractor.mind',
     status: 'ready',

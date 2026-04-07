@@ -1,66 +1,66 @@
 import { Link } from 'react-router-dom'
 import { PRACTICALS } from '../data/practicals'
 
+const ICONS: Record<string, string> = {
+  '1-npn-ce': '🔌',
+  '2-ic741-inverting': '🔊',
+  '3-ic741-noninverting': '📡',
+  '4-transistor-switch': '💡',
+  '5-ic555-astable': '🌊',
+  '6-ttl-logic-gates': '⚙️',
+  '7-half-subtractor': '➖',
+  '8-full-subtractor': '🔢',
+  '9-sr-flipflop': '🔁',
+  '10-jk-flipflop': '🔄',
+}
+
 export function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div>
-          <h1 className="h1">Choose a practical (1–10)</h1>
-          <p className="p">
-            Pick an experiment, then choose <span className="kbd">Virtual</span>{' '}
-            or <span className="kbd">Physical + AR</span>.
-          </p>
+      <div className="home-hero">
+        <div className="home-eyebrow">⚡ Electronics Lab</div>
+        <h1 className="h1">Choose your<br />Practical</h1>
+        <p className="p" style={{ marginTop: 8, maxWidth: 400 }}>
+          Pick an experiment and run it virtually or scan your real kit with AR.
+        </p>
+        <div className="home-chips">
+          <span className="home-chip">📱 Mobile-first</span>
+          <span className="home-chip">🧭 Guided steps</span>
+          <span className="home-chip">🔬 3D components</span>
+          <span className="home-chip">📷 AR scanning</span>
         </div>
-        <div className="panel">
-          <div className="row">
-            <span className="pill">Mobile friendly</span>
-            <span className="pill">Guided steps</span>
-            <span className="pill">3D component popups</span>
-          </div>
-          <p className="p" style={{ marginTop: 10 }}>
-            For AR scanning, the app uses image-tracking targets (MindAR). A
-            target file can be generated from your kit photo.
-          </p>
-        </div>
-      </section>
+      </div>
+
+      <div className="section-label">All practicals</div>
 
       <section className="grid">
         {PRACTICALS.map((p) => (
-          <div className="card" key={p.id}>
+          <Link key={p.id} to={`/practical/${p.id}/mode`} className="card" style={{ textDecoration: 'none', display: 'block' }}>
+            <div className="card-accent" />
             {p.kitImage ? (
-              <img className="thumb" src={p.kitImage} alt="" />
+              <img className="card-thumb" src={p.kitImage} alt="" />
             ) : (
-              <div
-                className="thumb"
-                style={{
-                  background:
-                    'linear-gradient(135deg, rgba(124,58,237,0.22), rgba(34,211,238,0.14))',
-                }}
-              />
+              <div className="card-thumb-empty">{ICONS[p.id] ?? '🔬'}</div>
             )}
             <div className="card-body">
-              <p className="card-title">
-                {p.srNo}. {p.title}
-              </p>
-              <p className="card-sub">{p.short}</p>
-              <div className="card-actions">
-                <Link className="btn primary" to={`/practical/${p.id}/mode`}>
-                  Open
-                </Link>
-                <span className="pill">
-                  {p.status === 'ready'
-                    ? 'ready'
-                    : p.status === 'template'
-                      ? 'template'
-                      : 'coming soon'}
+              <div className="card-sr">Practical {p.srNo}</div>
+              <div className="card-title">{p.title}</div>
+              <div className="card-sub">{p.short}</div>
+              <div className="card-footer">
+                <span
+                  className={`btn primary`}
+                  style={{ fontSize: 12, padding: '7px 13px', minHeight: 34 }}
+                >
+                  Open →
+                </span>
+                <span className={`status-dot${p.status === 'coming_soon' ? ' soon' : ''}`}>
+                  {p.status === 'ready' ? 'Ready' : p.status === 'template' ? 'Template' : 'Soon'}
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </section>
     </>
   )
 }
-

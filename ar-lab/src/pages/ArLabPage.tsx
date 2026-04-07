@@ -59,7 +59,7 @@ export function ArLabPage() {
         </ol>
 
         <div style={{ marginTop: 14, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <Link className="btn primary" to="/practical/8-full-adder-full-subtractor/ar">
+          <Link className="btn primary" to="/practical/8-full-subtractor/ar">
             See AR demo (practical #8)
           </Link>
           <Link className="btn" to={`/practical/${practical.id}/mode`}>Back</Link>

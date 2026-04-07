@@ -635,7 +635,7 @@ export const KIT_AR_CONFIGS: Record<string, KitArConfig> = {
   '2-ic741-inverting':            ic741Config,
   '3-ic741-noninverting':         ic741Config,
   '5-ic555-astable':              ic555Config,
-  '8-full-adder-full-subtractor': subtractorConfig,
+  '8-full-subtractor': subtractorConfig,
   '9-sr-flipflop':                srFlipFlopConfig,
   '10-jk-flipflop':               jkFlipFlopConfig,
 }
