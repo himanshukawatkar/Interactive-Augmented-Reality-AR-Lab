@@ -1,0 +1,36 @@
+# Project dependencies
+node_modules/
+dist/
+.vercel/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build outputs
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Thesis, certificates, and presentations (not part of project)
+Certificate/
+Thesis/
+Prestntation\ and\ Demo/
+Presentation\ and\ Demo/
+
+# Local project files
+.claude/
+AR_Lab_Project_Report.txt
