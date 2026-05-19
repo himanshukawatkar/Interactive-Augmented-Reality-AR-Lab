@@ -10,7 +10,7 @@ import { VirtualHalfAdderLab } from '../virtual/half-adder/HalfAdderLab'
 import { VirtualSrFlipFlopLab } from '../virtual/sr-flipflop/SrFlipFlopLab'
 import { VirtualJkFlipFlopLab } from '../virtual/jk-flipflop/JkFlipFlopLab'
 
-export function VirtualLabPage() {
+function VirtualLabPage() {
   const { id } = useParams()
   const practical = getPractical(id)
 
@@ -69,3 +69,5 @@ export function VirtualLabPage() {
       )
   }
 }
+
+export default VirtualLabPage

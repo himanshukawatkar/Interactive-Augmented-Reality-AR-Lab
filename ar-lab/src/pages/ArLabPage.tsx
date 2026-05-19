@@ -3,7 +3,7 @@ import { getPractical } from '../data/practicals'
 import { KitArExperience } from '../ar/KitArExperience'
 import { KIT_AR_CONFIGS } from '../ar/kitArConfigs'
 
-export function ArLabPage() {
+function ArLabPage() {
   const { id } = useParams()
   const practical = getPractical(id)
 
@@ -87,3 +87,5 @@ export function ArLabPage() {
     </div>
   )
 }
+
+export default ArLabPage

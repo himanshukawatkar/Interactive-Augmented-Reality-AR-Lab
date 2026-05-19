@@ -29,4 +29,3 @@ export async function loadMindARThree(): Promise<MindarThreeModule> {
 
   return { MindARThree: win.MINDAR?.IMAGE?.MindARThree }
 }
-

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { getPractical } from '../data/practicals'
 
-export function ModeSelectPage() {
+function ModeSelectPage() {
   const { id } = useParams()
   const practical = getPractical(id)
 
@@ -66,3 +66,5 @@ export function ModeSelectPage() {
     </div>
   )
 }
+
+export default ModeSelectPage
